@@ -33,15 +33,15 @@ def test_bullets_normalized():
         assert "-- Best regards" in result["results"][0]["detail"]
     
 
-def  test_regex_match_invalid_regex_fails_closed():
+def test_regex_match_invalid_regex_fails_closed():
     result = run([VerifyRule("regex_match", {"pattern": "([invalid"})], {}, "any output")
     assert not result["passed"]
     assert result["results"][0]["detail"]
     
 
-
 def test_regex_match_non_text_output():
     assert not run([VerifyRule("regex_match", {"pattern": "x"})], {}, {"words": 3})["passed"]
+    
     
     def test_markdown_parsable():
     assert not run([VerifyRule("markdown_parsable")], {}, "```py\nunclosed")["passed"]
