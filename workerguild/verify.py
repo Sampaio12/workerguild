@@ -44,7 +44,7 @@ def r_markdown_parsable(ctx) -> RuleFnReturn:
     if "\x00" in t:
         return False, "包含非法字符 NUL"
     try:
-    from markdown_it import MarkdownIt
+        from markdown_it import MarkdownIt
 
         MarkdownIt("commonmark").parse(t)
     except Exception as e:  # pragma: no cover - markdown-it 对常见输入不抛错
